@@ -41,7 +41,10 @@ class Question(TypedDict):
     allow_other: NotRequired[bool]
     #: When ``True`` the human may skip it.
     optional: NotRequired[bool]
-    #: Minimum decision level for this question (0 = tap, 1 = unlock, 2+ = device signature).
+    #: Minimum decision level for this question: 0 = a tap; 1 = whatever the device
+    #: has (session, and in the app fingerprint, face or screen lock); 2 = the
+    #: fingerprint in the app, or the authenticator code on the web; 3 = the
+    #: fingerprint and a fresh authenticator code, online.
     level: NotRequired[int]
 
 

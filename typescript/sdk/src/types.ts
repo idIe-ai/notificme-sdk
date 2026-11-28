@@ -10,7 +10,14 @@ export type JsonValue = string | number | boolean | null | JsonValue[] | { [key:
 
 export type Severity = "info" | "low" | "medium" | "high" | "critical";
 export type Retention = "ephemeral" | "standard" | "regulated";
-/** Decision level: 0 = tap, 1 = unlock, 2+ = device signature. */
+/**
+ * Decision level, the proof each person gives when they answer: 0 = a tap;
+ * 1 = whatever the device has (the signed-in session and, in the app,
+ * fingerprint, face or screen lock); 2 = the fingerprint in the app, or the
+ * authenticator code on the web; 3 = the fingerprint and a fresh authenticator
+ * code, online (give it a `timeout` of minutes); 4 = device key, which no app
+ * signs yet.
+ */
 export type Level = 0 | 1 | 2 | 3 | 4;
 /** Duration such as `"30s"`, `"30m"`, `"2h"`, `"3d"`; a number means seconds. */
 export type Duration = `${number}${"s" | "m" | "h" | "d"}` | number;
@@ -471,7 +478,7 @@ export interface AskInput<Qs extends readonly Question[] = readonly Question[]> 
   context?: string;
   /** 1 to 20 questions. */
   questions: Qs;
-  /** Minimum decision level (default 1). The workspace may require more. */
+  /** Minimum decision level (default 1; see {@link Level}). Level 3 needs a `timeout` of minutes. */
   level?: Level;
   /**
    * How urgent it is (default `"high"`). `"critical"`: the person's app may take

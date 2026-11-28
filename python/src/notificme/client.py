@@ -335,7 +335,10 @@ class NotificMe(_Base):
         when the question set expires or is cancelled, and ``AskPendingError`` when
         ``max_wait`` (seconds) elapses first.
 
-        ``options``: ``to``, ``context``, ``level``, ``severity`` (``"critical"`` may take the
+        ``options``: ``to``, ``context``, ``level`` (0 a tap, 1 the device's own unlock,
+        2 the fingerprint in the app or the authenticator code on the web, 3 the
+        fingerprint and a fresh code: give that one a ``timeout`` of minutes),
+        ``severity`` (``"critical"`` may take the
         person's screen), ``locale`` (the language of ``as_text``: ``"en"`` by default,
         ``"pt-BR"`` or ``"es"``), ``quorum``, ``decision`` (who decides and the rule, e.g.
         ``{"by": "#board>=director", "rule": "quorum", "required": 2}``), ``offline``,

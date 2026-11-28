@@ -117,6 +117,19 @@ Pass `require_signature=True` to have the person sign the answer with their elec
 
 Pass `require_face=True` and the answer is only accepted after the person verifies their face in the notific.me app, against the face they enrolled in the organization. Business plans and above, with face verification turned on by the organization. `result.face_verification.result` is `"verified"`, or `"fallback"` when the face was **not** verified and the organization accepted the authenticator code instead (`reason`: `"attempts_exhausted"` or `"not_enrolled"`). No biometric data and no score ever come back.
 
+### Choosing the level
+
+`level` is the proof each person gives when they answer. Pick it by what the person has to do:
+
+| Level | What the person does |
+| --- | --- |
+| 0 | A tap |
+| 1 (default) | Whatever the device has: the signed-in session and, in the app, fingerprint, face or screen lock |
+| 2 | The fingerprint in the app, with no code; on the web, the code of their authenticator app |
+| 3 | The fingerprint **and** a fresh authenticator code, online |
+
+Levels 1 and 2 are one touch on the phone. Level 3 sends the person to their authenticator app, so give it a `timeout` of a few minutes: nobody fetches a code in 45 seconds. The level is not how many people approve: that is the decision rule below.
+
 ### Groups, decision rules and escalation
 
 `to` accepts groups of your workspace: `"#finance"`, or `"#finance>=manager"` for only the people with that authority level (or above) in that group. Separate who **sees** the card from who **decides**, and say which rule closes the question (Team plan and above):
