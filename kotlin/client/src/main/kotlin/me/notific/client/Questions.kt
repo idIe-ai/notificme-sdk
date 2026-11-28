@@ -79,6 +79,12 @@ public data class QuestionSet(
     /** Level 2 or 3, answerable with an authenticator-app code instead of a device signature. */
     @SerialName("answerable_with_totp") val answerableWithTotp: Boolean = false,
     /**
+     * Level 2, answerable in the app with biometrics alone: reply with
+     * [AuthMethod.Biometric] and a [ReplyDeviceProof]. False on servers that
+     * do not check device proofs yet (then it takes the code).
+     */
+    @SerialName("answerable_with_biometrics") val answerableWithBiometrics: Boolean = false,
+    /**
      * The sender asks for the person's electronic signature on top of the
      * verification [level]: reply with [NotificClient.reply]'s
      * `eSignatureSha256`. The signed [Reply.eSignature] carries it.

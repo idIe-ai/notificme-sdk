@@ -122,6 +122,9 @@ public object ErrorCodes {
 
     /** The app's device has no signing key on this server yet (409): register it and open again. */
     public const val DEVICE_KEY_NOT_REGISTERED: String = "device_key_not_registered"
+
+    /** `auth_method` biometric: the reply's device proof is missing or does not match (`details.reason`). */
+    public const val DEVICE_PROOF_INVALID: String = "device_proof_invalid"
     public const val DEVICE_SIGNATURE_INVALID: String = "device_signature_invalid"
 
     /** The device-key challenge expired or was used (409): open the envelope again for a new one. */

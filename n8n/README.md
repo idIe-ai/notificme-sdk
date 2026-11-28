@@ -58,7 +58,7 @@ Scopes the token needs:
 | Custom Questions | up to 20 questions: yes/no, single, multiple, text, voice, number, date | `answers.<question id>` |
 | Using JSON | the full ask from the [protocol](https://github.com/idIe-ai/notificme-sdk/blob/main/protocol/schemas/question-set.schema.json): decision rules, escalation steps, card, per-question level… | `answers.<question id>` |
 
-Options: recipients (`@handle`, e-mail, `#group` or `#group>=authority_level`; empty asks the workspace owner), **verification level** (0 tap, 1 unlocked phone, 2 biometrics, 3 biometrics online, 4 device key), severity, timeout and the answers applied on timeout, escalation, offline answers and **Require Signature** (the person signs with their electronic signature and initials; the output carries it in `e_signature`; Pro plans and above).
+Options: recipients (`@handle`, e-mail, `#group` or `#group>=authority_level`; empty asks the workspace owner), **verification level** (0 tap, 1 unlocked phone, 2 fingerprint or 2FA code, 3 fingerprint and 2FA code online, 4 device key), severity, timeout and the answers applied on timeout, escalation, offline answers and **Require Signature** (the person signs with their electronic signature and initials; the output carries it in `e_signature`; Pro plans and above).
 
 ### Group decisions
 

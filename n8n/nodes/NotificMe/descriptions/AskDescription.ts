@@ -16,14 +16,15 @@ const levels = [
 	{ name: '0 – Tap', value: 0, description: 'Any tap on the notification' },
 	{ name: '1 – Unlocked Device', value: 1, description: 'The phone must be unlocked' },
 	{
-		name: '2 – Biometrics',
+		name: '2 – Fingerprint',
 		value: 2,
-		description: 'Signed on the device after biometrics or the device passcode',
+		description: 'Signed on the phone after the fingerprint (a 2FA code on the web)',
 	},
 	{
-		name: '3 – Biometrics, Online, Short Window',
+		name: '3 – Fingerprint and 2FA Code, Online',
 		value: 3,
-		description: 'For irreversible actions: deleting data, moving money',
+		description:
+			'For irreversible actions: deleting data, moving money. The person needs their authenticator app: allow minutes of timeout.',
 	},
 	{
 		name: '4 – Device Key',

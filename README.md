@@ -111,7 +111,7 @@ The [protocol](protocol/) is open, so any screen can become a channel: an ESP32 
   <tr>
     <td width="50%" valign="top">
       <h4>🔏 Decisions with proof</h4>
-      <p>From level 2, answers are signed with Ed25519 by a device key that only biometrics unlock. You get who decided, when, and the signature.</p>
+      <p>At level 2 the answer is signed on the phone by a device key that only the fingerprint unlocks, and the reply you receive is signed by the server (Ed25519). You get who decided, when, and the signature.</p>
     </td>
     <td width="50%" valign="top">
       <h4>📊 Rich, live cards</h4>
@@ -174,8 +174,8 @@ Pick how much proof an answer needs. The higher the level, the stronger the guar
 | :---: | --- | --- |
 | **0** | One tap | Acknowledgements, low-risk choices |
 | **1** | Answers from a signed-in session | Routine approvals |
-| **2** | Biometrics or device passcode in the app (or an authenticator code on the web) | Deploys, refunds, deleting data |
-| **3** | Biometrics (or a fresh authenticator code), online, within a short window | Money and production access |
+| **2** | Fingerprint in the app (or an authenticator code on the web) | Deploys, refunds, deleting data |
+| **3** | Fingerprint and a fresh authenticator code, online, within a short window (allow a few minutes of timeout) | Money and production access |
 | **4** | Signs with a key held by the device | Highest-risk changes *(coming soon)* |
 
 How many people approve is a separate rule, not a level: `any`, `quorum`, `majority`, `unanimous` or one from each group (four eyes), with escalation when nobody answers. See `decision` in the [TypeScript](typescript/sdk/) and [Python](python/) SDKs.

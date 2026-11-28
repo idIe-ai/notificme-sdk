@@ -290,15 +290,16 @@ public class Inbox(
         idempotencyKey: String = java.util.UUID.randomUUID().toString(),
         eSignatureSha256: String? = null,
         face: FaceProof? = null,
+        deviceProof: ReplyDeviceProof? = null,
     ): ReplyAccepted {
-        val accepted = client.reply(questionSet, answers, authMethod, totpCode, idempotencyKey, eSignatureSha256, face)
+        val accepted = client.reply(questionSet, answers, authMethod, totpCode, idempotencyKey, eSignatureSha256, face, deviceProof)
         val decision = accepted.decision
         mutable.update { s ->
             if (!accepted.isClosed && decision != null) {
                 s.copy(
                     questions = s.questions.map { q ->
                         if (q.id != questionSet.id) q
-                        else q.copy(decision = decision.afterMyVote(q.decision ?: questionSet.decision), answerable = false, answerableWithTotp = false)
+                        else q.copy(decision = decision.afterMyVote(q.decision ?: questionSet.decision), answerable = false, answerableWithTotp = false, answerableWithBiometrics = false)
                     },
                 )
             } else {

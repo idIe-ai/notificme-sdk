@@ -174,6 +174,12 @@ public class NotificClient(
      * `face_verification_invalid` (409: expired or already used; verify
      * again), `face_fallback_unavailable` (`details.reason`), `face_disabled`.
      *
+     * Where [QuestionSet.answerableWithBiometrics] (level 2 in the app),
+     * [AuthMethod.Biometric] with a [deviceProof] answers with the
+     * fingerprint alone: sign [ReplyDeviceProof.payloadOf] with the device
+     * key. Errors: `device_key_not_registered` (register it, or use the
+     * code), `device_proof_invalid` (`details.reason`).
+     *
      * Safe to retry: the same [idempotencyKey] never creates two replies.
      */
     public suspend fun reply(
@@ -184,6 +190,7 @@ public class NotificClient(
         idempotencyKey: String = UUID.randomUUID().toString(),
         eSignatureSha256: String? = null,
         face: FaceProof? = null,
+        deviceProof: ReplyDeviceProof? = null,
     ): ReplyAccepted {
         val body = ReplyRequest(
             questionSetId = questionSet.id,
@@ -196,6 +203,7 @@ public class NotificClient(
             answeredAt = Instant.now().toString(),
             eSignature = eSignatureSha256?.let(::ESignatureRef),
             face = face?.let(FaceRef::of),
+            deviceProof = deviceProof,
         )
         return call(
             HttpMethod.Post, "/v0/replies", ReplyAccepted.serializer(),
@@ -667,6 +675,7 @@ internal data class ReplyRequest(
     @SerialName("answered_at") val answeredAt: String? = null,
     @SerialName("e_signature") val eSignature: ESignatureRef? = null,
     val face: FaceRef? = null,
+    @SerialName("device_proof") val deviceProof: ReplyDeviceProof? = null,
 )
 
 @Serializable
