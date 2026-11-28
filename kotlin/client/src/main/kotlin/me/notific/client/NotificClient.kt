@@ -357,6 +357,7 @@ public class NotificClient(
         body: JsonElement? = null,
         auth: Boolean = true,
         retry: Boolean = method == HttpMethod.Get,
+        raw: RawBody? = null,
     ): T {
         var attempt = 0
         var refreshed = false
@@ -377,6 +378,7 @@ public class NotificClient(
                         header(HttpHeaders.UserAgent, config.userAgent)
                         if (token != null) header(HttpHeaders.Authorization, "Bearer $token")
                         if (body != null) setBody(TextContent(Wire.json.encodeToString(JsonElement.serializer(), body), ContentType.Application.Json))
+                        if (raw != null) setBody(io.ktor.http.content.ByteArrayContent(raw.bytes, raw.contentType))
                     }
                     r to r.bodyAsText()
                 }
@@ -633,6 +635,9 @@ public object Wire {
         encodeDefaults = true
     }
 }
+
+/** A binary request body (an icon upload). */
+internal class RawBody(val bytes: ByteArray, val contentType: ContentType)
 
 @Serializable
 internal data class DeviceList(val devices: List<Device> = emptyList())

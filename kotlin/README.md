@@ -98,6 +98,25 @@ client.groups.addMembers("acme", "finance", listOf(userId), authorityLevel = "ma
 client.people.preview(listOf("#finance>=manager"), from = "acme").count   // "This goes to N people"
 ```
 
+Notification mirroring (a phone sends only what its own rules chose; the server delivers it to the person's other devices, or forwards it to someone of an organization):
+
+```kotlin
+val item = MirrorItem(
+    dedup = key, packageName = "com.whatsapp", postedAt = Instant.now().toString(),
+    ruleId = rule.id, sender = "Carlos", icon = iconSha256,           // SHA-256 of the app icon's PNG
+    target = MirrorTarget(workspace = "acme", to = "#finance"),       // null = only me
+)
+val r = client.mirrorNotifications(listOf(item))   // accepted, duplicates, blocked (final), missingIcons, pausedRules
+r.missingIcons.forEach { client.uploadMirrorIcon(it, pngOf(it)) }  // PUT /v0/me/mirror/icons/{sha256}
+client.mirrorHeartbeat(MirrorHeartbeat(enabled = true, battery = 64, rulesCount = 3, listenerConnected = true))   // every 15 minutes
+client.mirrorSources()          // the person's phones that mirror, `silent` when they stopped
+client.mirrorMutes()            // "mute this conversation" asked from another device: add a block rule, then ackMirrorMutes(ids)
+client.createMirrorMute(notification.id)   // on a receiving device, for my own mirror
+MirrorContract.fingerprint(pkg, conversation, sender, text)       // don't send the same message again within 10 minutes
+// MirrorContract.isFromDevice(notification.source, thisDeviceId): this phone's own capture; don't ring it again.
+notification.mirror?.let { it.appName; it.deviceName; it.forwardedBy }   // content.mirror, every field optional
+```
+
 Questions that ask for an electronic signature (`questionSet.requireSignature`): the person adopts one once (the name typed in a cursive style, or drawn, plus initials; your app draws the PNGs), then each signed reply sends the hash of the signature shown:
 
 ```kotlin

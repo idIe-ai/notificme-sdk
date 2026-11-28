@@ -151,7 +151,8 @@ public data class InboxSnapshot(
         // 2: [Notification.sourceIconUrl] (and [Notification.sourceName] for people).
         // 3: the icon comes from the service that sent it, not from the source text.
         // 4: [Notification.waiting] and the inbox marks and rules (docs/27).
-        public const val SCHEMA: Int = 4
+        // 5: `content.mirror` ([Notification.mirror]) of mirrored notifications.
+        public const val SCHEMA: Int = 5
     }
 }
 

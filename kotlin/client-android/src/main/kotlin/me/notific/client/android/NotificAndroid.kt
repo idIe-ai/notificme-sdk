@@ -45,10 +45,9 @@ public object NotificAndroid {
      */
     public fun device(context: Context, pushToken: String? = null): DeviceInfo {
         val app = context.applicationContext
-        val maker = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
-        val model = if (Build.MODEL.startsWith(Build.MANUFACTURER, ignoreCase = true)) Build.MODEL else "$maker ${Build.MODEL}"
         val watch = isWatch(app)
-        val name = if (watch) watchName(app) ?: model else model
+        // The name the phone shows in its own settings ("Galaxy S25 Ultra"), not the model code ("SM-S938B").
+        val name = watchName(app) ?: modelName()
         return DeviceInfo(
             name = name,
             platform = if (watch) PLATFORM_WEAR_OS else "android",
@@ -67,6 +66,16 @@ public object NotificAndroid {
     public fun watchName(context: Context): String? =
         Settings.Global.getString(context.applicationContext.contentResolver, Settings.Global.DEVICE_NAME)
             ?.trim()?.takeIf { it.isNotEmpty() && !it.equals(Build.MODEL, ignoreCase = true) }
+
+    /**
+     * Maker and model code ("Samsung SM-S938B"): the name when the phone has
+     * none of its own, and the one earlier versions sent (an app may replace
+     * it with [device]'s name while the person has not renamed the device).
+     */
+    public fun modelName(): String {
+        val maker = Build.MANUFACTURER.replaceFirstChar { it.uppercase() }
+        return if (Build.MODEL.startsWith(Build.MANUFACTURER, ignoreCase = true)) Build.MODEL else "$maker ${Build.MODEL}"
+    }
 
     /** Platform of a watch in `/v0/devices`. */
     public const val PLATFORM_WEAR_OS: String = "wearos"

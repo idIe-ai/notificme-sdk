@@ -129,6 +129,8 @@ public data class NotificationContent(
     val card: Card? = null,
     /** Rich HTML stored by the sender; fetch it with [NotificClient.content]. */
     val rich: RichContent? = null,
+    /** Where a mirrored notification came from (read it with [Notification.mirror]). */
+    val mirror: MirrorInfo? = null,
 )
 
 /** HTML attached to a notification (`content.rich`). */
