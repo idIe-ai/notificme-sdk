@@ -32,7 +32,11 @@ public data class Notification(
     /** Live card: the same id is updated in place and [version] goes up. */
     @SerialName("card_id") val cardId: String? = null,
     val version: Int = 1,
-    /** `high` wakes the phone; `normal` does not. */
+    /**
+     * `high` wakes the phone; `normal` does not; `low` arrives in the tray
+     * and the inbox without sound, vibration or a banner (the workspace's
+     * "do not disturb"). See [silent].
+     */
     val priority: String? = null,
     /** Verification level of the decision it carries (0 when none). */
     val level: Int = 0,
@@ -76,6 +80,13 @@ public data class Notification(
      * `@` source.
      */
     public val fromPerson: Boolean get() = sourceKind?.let { it == "person" } ?: source.startsWith("@")
+
+    /**
+     * Sent during the workspace's "do not disturb" (or by a rule asking for
+     * no sound): show it like any other, only without sound, vibration or a
+     * banner.
+     */
+    public val silent: Boolean get() = priority == "low"
 
     /** No delivery of it was read yet. */
     public val unread: Boolean get() = deliveries.isNotEmpty() && deliveries.all { it.readAt == null }

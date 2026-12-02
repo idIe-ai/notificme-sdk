@@ -214,6 +214,8 @@ public data class RelayItem(
     val decision: RelayDecision? = null,
     /** The sender's image ([WatchLink.iconKey]); empty when there is none. The bytes come apart, once. */
     val icon: String = "",
+    /** Sent during the workspace's "do not disturb": show it without sound or vibration. */
+    val silent: Boolean = false,
 )
 
 /**
