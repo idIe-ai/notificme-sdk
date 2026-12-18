@@ -45,8 +45,13 @@ public object DocumentLinks {
         "docsend.com",
     )
 
-    // `\s` as in JavaScript: any Unicode space.
-    private val LINK = Regex("""(?iU)https?://[^\s<>()"'`]+""")
+    // The spaces are spelled out (the `\s` of JavaScript) instead of asking the
+    // engine for Unicode classes: the inline flag `U` exists only on the JVM,
+    // and Android (ICU) refuses the pattern with a PatternSyntaxException.
+    private val LINK = Regex(
+        """https?://[^\t\n\u000B\f\r \u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF<>()"'`]+""",
+        RegexOption.IGNORE_CASE,
+    )
     private val TRAILING = Regex("[.,;:!?]+$")
 
     /** Every `http`/`https` link in [text], in order and without repeats (trailing punctuation left out). */

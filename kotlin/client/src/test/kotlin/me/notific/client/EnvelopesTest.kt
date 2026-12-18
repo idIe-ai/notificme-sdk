@@ -255,6 +255,20 @@ class EnvelopesTest {
         assertTrue(DocumentLinks.find("sem links aqui").isEmpty())
     }
 
+    @Test
+    fun documentLinksStopAtAnyUnicodeSpaceWithoutEngineFlags() {
+        // The spaces JavaScript's `\s` knows, one by one: each ends the link.
+        val spaces = "\t\n\u000B\u000C\r \u00A0\u1680\u2000\u2005\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF"
+        for (space in spaces) {
+            assertEquals(
+                listOf("https://acme.com/a.pdf"),
+                DocumentLinks.find("veja https://acme.com/a.pdf${space}depois"),
+                "U+%04X".format(space.code),
+            )
+        }
+        assertEquals(listOf("HTTPS://ACME.COM/A.PDF"), DocumentLinks.find("HTTPS://ACME.COM/A.PDF."))
+    }
+
     // ------------------------------------------------------------------ calls
 
     @Test
