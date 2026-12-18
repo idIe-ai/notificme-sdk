@@ -103,11 +103,16 @@ class EnvelopesTest {
     fun envelopeAndListDecode() {
         val e = Wire.json.decodeFromString(
             Envelope.serializer(),
-            """{"id":"e1","status":"completed","sender":{"id":"u1","handle":"ana","display_name":""},"signers":[{"id":"s1","name":"Bruno","status":"signed","method":"device_key","level_used":3,"is_me":true}],
+            """{"id":"e1","status":"completed","sender":{"id":"u1","handle":"ana","display_name":""},"signers":[{"id":"s1","name":"Bruno","status":"signed","method":"device_key","level_used":3,"is_me":true},
+               {"id":"s2","email":"smart.conection22@example.com","name":"Smart Conection22","signed_name":" Matheus Souza ","status":"signed"},
+               {"id":"s3","email":"c@example.com","name":"Carla","signed_name":null,"status":"pending"}],
                "verify_url":"https://app.test/verify/7K3M","roles":["signer"],"send_error":null,"brand_new":1}""",
         )
         assertEquals(EnvelopeSignMethod.DeviceKey, e.me?.method)
         assertEquals("@ana", e.senderName)
+        // The name adopted when signing wins; without one, the name on the invitation.
+        assertEquals(listOf("Bruno", "Matheus Souza", "Carla"), e.signers.map { it.shownName })
+        assertEquals("Smart Conection22", e.signers[1].name)
         val page = Wire.json.decodeFromString(
             EnvelopeListPage.serializer(),
             """{"items":[{"id":"e1","title":"Contrato","status":"in_progress","my_status":"pending","pages":3},{"id":"e2","status":"archived_v2","my_status":"signed"}],"next_cursor":"c2"}""",

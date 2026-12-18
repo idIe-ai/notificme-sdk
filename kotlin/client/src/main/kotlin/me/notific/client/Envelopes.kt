@@ -365,7 +365,13 @@ public data class EnvelopeSigner(
     val person: Person? = null,
     /** The e-mail the invitation went to; null for a signer by @handle. */
     val email: String? = null,
+    /** The name on the invitation: typed by the sender, or the account's display name. */
     val name: String = "",
+    /**
+     * The name the person adopted when signing (the one on the signature page
+     * of the final PDF); null until they sign, and on older servers.
+     */
+    @SerialName("signed_name") val signedName: String? = null,
     val status: EnvelopeSignerStatus = EnvelopeSignerStatus.Unknown,
     @SerialName("opened_at") val openedAt: String? = null,
     @SerialName("signed_at") val signedAt: String? = null,
@@ -378,6 +384,9 @@ public data class EnvelopeSigner(
     @SerialName("is_me") val isMe: Boolean = false,
 ) {
     val method: EnvelopeSignMethod? get() = methodWire?.let(EnvelopeSignMethod::of)
+
+    /** The name to show: the one adopted when signing, otherwise the one on the invitation. */
+    val shownName: String get() = signedName?.trim()?.takeIf { it.isNotEmpty() } ?: name
 }
 
 /**
